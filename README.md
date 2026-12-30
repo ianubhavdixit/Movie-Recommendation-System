@@ -10,11 +10,6 @@ A Streamlit app that suggests 5 movies similar to the one you choose.
 
 
 
-!\[App screenshot](ss2.png)
-!\[App screenshot](ss1.png)
-
-
-
 \## Features
 
 \- Top 5 similar movies with similarity scores
