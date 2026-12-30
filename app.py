@@ -2,14 +2,12 @@ import requests
 import streamlit as st
 import pickle
 
-# Page configuration
 st.set_page_config(
     page_title="Movie Recommender",
     page_icon="🎬",
     layout="wide"
 )
 
-# Load data
 movies = pickle.load(open('movies.pkl', 'rb'))
 neighbors = pickle.load(open('neighbors.pkl', 'rb'))
 
@@ -22,7 +20,7 @@ session.mount("https://", HTTPAdapter(max_retries=retry))
 
 @st.cache_data(ttl=86400)
 def get_poster_url(movie_name, movie_id=None):
-    # No try/except here: errors are raised, so they are NOT cached
+
     headers = {
         "Authorization": f"Bearer {st.secrets['TMDB_ACCESS_TOKEN']}",
         "accept": "application/json"
@@ -41,7 +39,6 @@ def get_poster_url(movie_name, movie_id=None):
 
     results = [data] if movie_id is not None else data.get("results", [])
 
-    # Take the first result that actually has a poster
     for movie in results:
         if movie.get("poster_path"):
             return "https://image.tmdb.org/t/p/w500" + movie["poster_path"]
@@ -59,7 +56,7 @@ def fetch_poster(movie_name):
     except requests.exceptions.RequestException as e:
         st.warning(f"{type(e).__name__}: {e}")
         return None
-# Heading
+
 st.title("🎬 Movie Recommendation System")
 st.markdown("### Discover your next favourite movie!")
 
